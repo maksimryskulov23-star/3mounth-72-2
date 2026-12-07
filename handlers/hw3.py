@@ -3,6 +3,7 @@ from aiogram.types import Message
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
+from database import main_db_hw4
 
 
 router_hw3 = Router()
@@ -47,6 +48,9 @@ async def add_rating(message: Message, state: FSMContext):
     await state.update_data(rating=rating)
 
     data = await state.get_data()
+
+
+    await main_db_hw4.add_movie_db(name=data['name'], genre=data['genre'], rating=data['rating'])
 
     await message.answer(
         f"Фильм добавлен!\n"
