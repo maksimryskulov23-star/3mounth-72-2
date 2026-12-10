@@ -5,6 +5,7 @@ import random
 from datetime import datetime
 from config import bot
 from handlers import buttons
+from database import main_db_hw4
 
 
 router_commands = Router()
@@ -45,3 +46,15 @@ async def mem_inline(call: CallbackQuery):
     await call.message.answer_photo(photo=photo, caption="Зырь")
     await bot.send_message(chat_id=653405287, text=f"Пользователь {call.from_user.id} нажал на мемчик в {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
 
+@router_commands.message(Command("films"))
+async def get_movies(message: Message):
+    movies = await main_db_hw4.get_movies_db()
+
+    for name, genre, rating, review, film_id in movies:
+        await message.answer(
+            f"Название - {name}\n"
+            f"Жанр - {genre}\n"
+            f"Оценка - {rating}\n"
+            f"Отзыв - {review}\n"
+            f"Артикул - {film_id}"
+        )
