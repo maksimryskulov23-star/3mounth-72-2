@@ -1,7 +1,7 @@
 
 import asyncio
 import logging
-from handlers import commands, echo, fsm_add_products, hw3, fsm_edit_products
+from handlers import commands, echo, fsm_add_products, hw3, fsm_edit_products, fsm_delete_products
 from config import dp, bot
 from database import db, main_db_hw4
 from aiogram.types import BotCommand
@@ -27,6 +27,7 @@ dp.include_router(router=commands.router_commands)
 dp.include_router(router=fsm_add_products.router_fsm)
 dp.include_router(router=hw3.router_hw3)
 dp.include_router(router=fsm_edit_products.router_fsm_edit)
+dp.include_router(router=fsm_delete_products.router_fsm_delete)
 
 dp.include_router(router=echo.router_echo)
 

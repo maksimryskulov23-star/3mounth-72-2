@@ -27,8 +27,13 @@ insert_product_details = " INSERT INTO products_details (category, description, 
 get_products = """
 SELECT name, price, description, category, pr.product_id, pr.photo 
 FROM products pr
-INNER JOIN products_detail prd on pr.product_id = prd.product_id;
+INNER JOIN products_details prd on pr.product_id = prd.product_id;
 """
 
 
 update_product = 'UPDATE {table} SET {field} = ? WHERE product_id = ?'
+
+
+delete_product_details = "DELETE FROM products_details WHERE product_id = ?"
+
+delete_product = "DELETE FROM products WHERE product_id = ?"

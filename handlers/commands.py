@@ -5,7 +5,7 @@ import random
 from datetime import datetime
 from config import bot
 from handlers import buttons
-from database import main_db_hw4
+from database import main_db_hw4, db
 
 
 router_commands = Router()
