@@ -7,6 +7,7 @@ async def init_db():
     async with aiosqlite.connect(path_db) as conn:
         await conn.execute(quereies.table_products)
         await conn.execute(quereies.table_products_details)
+        await conn.execute(quereies.table_staff)
         await conn.commit()
     print("База данных подключена")
 
@@ -45,3 +46,23 @@ async def delete_product_db(product_id):
         await conn.execute(quereies.delete_product_details, (product_id,))
         await conn.execute(quereies.delete_product, (product_id,))
         await conn.commit()
+
+
+async def add_staff_db(user_id, full_name):
+    async with aiosqlite.connect(path_db) as conn:
+        await conn.execute(quereies.insert_staff, (user_id, full_name))
+        await conn.commit()
+
+
+async def is_staff_db(user_id):
+    async with aiosqlite.connect(path_db) as conn:
+        cursor = await conn.execute(quereies.check_staff, (user_id, ))
+        row = await cursor.fetchone()
+    return row is not None  
+
+
+async def get_staff_list_db():
+    async with aiosqlite.connect(path_db) as conn:
+        cursor = await conn.execute(quereies.get_staff_list)
+        staff_list = await cursor.fetchall()
+        return staff_list

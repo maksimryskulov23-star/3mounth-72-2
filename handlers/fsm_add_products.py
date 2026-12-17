@@ -19,6 +19,12 @@ class AddProduct(StatesGroup):
 
 @router_fsm.message(Command("add_product"))
 async def start_fsm(message: Message, state: FSMContext):
+    check = await db.is_staff_db(user_id=message.from_user.id)
+
+    if not check:
+        await message.answer('Вы не являетесь сотрудником!')
+        return
+
     await message.answer("Введите название товара:")
     await state.set_state(AddProduct.name)
 
@@ -61,15 +67,29 @@ async def add_category(message: Message, state: FSMContext):
 
 @router_fsm.message(AddProduct.product_id)
 async def add_product_id(message: Message, state: FSMContext):
-    await state.update_data(product_id=message.text)
-    
-    data = await state.get_data()
+    check = await db.is_staff_db(user_id=message.from_user.id)
 
+    if not check:
+        await message.answer('Вы не являетесь сотрудником!')
+        await state.clear()
+        return
+
+    await state.update_data(product_id=message.text)
+    data = await state.get_data()
 
     await message.answer_photo(
         photo=data['photo'],
         caption=f"Название - {data['name']} \nЦена - {data['price']} \nОписание - {data['description']} \nКатегория - {data['category']} \nАртикул - {data['product_id']}"
     )
 
-    await db.add_product_db(name=data['name'], price=data['price'], description=data['description'], photo=data['photo'], category=data['category'], product_id=data['product_id'])
+    await db.add_product_db(
+        name=data['name'],
+        price=data['price'],
+        description=data['description'],
+        photo=data['photo'],
+        category=data['category'],
+        product_id=data['product_id']
+    )
+
     await state.clear()
+

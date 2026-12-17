@@ -19,6 +19,12 @@ router_fsm_edit = Router()
 
 @router_fsm_edit.callback_query(F.data.startswith('edit:'))
 async def edit_start(call: CallbackQuery, state: FSMContext):
+    check = await db.is_staff_db(user_id=call.from_user.id)
+
+    if not check:
+        await call.answer('Вы не являетесь сотрудником!', show_alert=True)
+        return
+
     product_id = call.data.split(':')[1]
     print(product_id)
     await state.update_data(product_id=product_id)
@@ -40,12 +46,23 @@ async def edit_field(call: CallbackQuery, state: FSMContext):
 
 @router_fsm_edit.message(EditProducts.new_value, F.text)
 async def edit_save(message: Message, state: FSMContext):
+    check = await db.is_staff_db(user_id=message.from_user.id)
+
+    if not check:
+        await message.answer('Вы не являетесь сотрудником!')
+        await state.clear()
+        return
+
     data = await state.get_data()
 
     if data['field'] == 'price' and not message.text.isdigit():
         await message.answer('Цена должна быть числом. Попробуйте еще раз')
         return
     else:
-        await db.update_product_db(field=data['field'], value=message.text, product_id=data['product_id'])
+        await db.update_product_db(
+            field=data['field'],
+            value=message.text,
+            product_id=data['product_id']
+        )
         await message.answer('товар обновлен')
         await state.clear()
