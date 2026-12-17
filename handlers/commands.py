@@ -14,7 +14,7 @@ router_commands = Router()
 @router_commands.message(Command(commands=["start"]))
 async def start_handler(message: Message):
     #print(f"User отправил > {await message.text}")
-    await message.answer("Привет. Что ты хочешь сделать?", reply_markup=buttons.menu_inline) 
+    await message.answer("Привет. Что ты хочешь сделать?", reply_markup=main_buttons) 
 
 
 @router_commands.message(F.text == "Привет")        
@@ -58,3 +58,10 @@ async def get_movies(message: Message):
             f"Отзыв - {review}\n"
             f"Артикул - {film_id}"
         )
+@router_commands.message(Command('products'))
+async def get_products(message: Message):
+    products = await db.get_products_db()
+
+    for name, price, description, category, product_id, photo in products:
+        await message.answer_photo(photo=photo, 
+                                   caption=f"Название - {name} \nЦена - {price} \nОписание - {description} \nКатегория - {category} \nАртикул - {product_id}")

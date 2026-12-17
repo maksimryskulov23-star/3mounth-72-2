@@ -16,4 +16,8 @@ async def add_product_db(name, price, description, photo, category, product_id):
         await conn.execute(quereies.insert_product_details, (category, description, product_id))
         await conn.commit()
     
-
+async def get_products_db():
+    async with aiosqlite.connect(path_db) as conn:
+        cursor = await conn.execute(queries.get_products)
+        products = await cursor.fetchall()
+    return products

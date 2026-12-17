@@ -4,9 +4,20 @@ import logging
 from handlers import commands, echo, fsm_add_products, hw3
 from config import dp, bot
 from database import db, main_db_hw4
+from aiogram.types import BotCommand
+
+async def set_commands():
+    commands = [
+        BotCommand(command='start', description='Старт бота'),
+        BotCommand(command='mem', description='Отправка фото'),
+        BotCommand(command='add_product', description='Заполнение товара'),
+        BotCommand(command='products', description='Просмотр товара')
+    ]
+    await bot.set_my_commands(commands)
 
 async def on_startup():
     await db.init_db()
+    await set_commands()
     await main_db_hw4.create_table()
     await bot.send_message(chat_id=653405287, text="Бот запущен")
     

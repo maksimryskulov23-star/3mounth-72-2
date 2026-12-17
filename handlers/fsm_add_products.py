@@ -65,7 +65,6 @@ async def add_product_id(message: Message, state: FSMContext):
     
     data = await state.get_data()
 
-    print(f"ID фото - {data['photo']}")
 
     await message.answer_photo(
         photo=data['photo'],

@@ -1,7 +1,7 @@
 table_products = """ CREATE TABLE IF NOT EXISTS products (
     id INTEGER PRIMARY KEY AUTOINCREMENT, 
-    name TEXT NOT NULL,
-    price INTEGER NOT NULL,
+    name TEXT ,
+    price INTEGER ,
     photo TEXT,
     product_id INTEGER NOT NULL
 ) """
@@ -24,3 +24,8 @@ CREATE TABLE IF NOT EXISTS products_details (
 
 
 insert_product_details = " INSERT INTO products_details (category, description, product_id) VALUES (?, ?, ?) "
+get_products = """
+SELECT name, price, description, category, pr.product_id, pr.photo 
+FROM products pr
+INNER JOIN products_detail prd on pr.product_id = prd.product_id;
+"""
